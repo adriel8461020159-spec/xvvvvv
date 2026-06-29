@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>Galería</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000;
+    touch-action:manipulation;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+#contenedor{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+}
+
+
+/* IMÁGENES */
+
+img{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    opacity:0;
+
+    transform:scale(1);
+
+    transition:
+        opacity 1.5s ease,
+        transform 10s linear;
+
+}
+
+
+img.activa{
+
+    opacity:1;
+
+    animation:zoom 10s linear forwards;
+
+}
+
+
+@keyframes zoom{
+
+from{
+
+transform:scale(1);
+
+}
+
+to{
+
+transform:scale(1.12);
+
+}
+
+}
+
+
+
+/* MARIPOSAS */
+
+.mariposa{
+
+position:absolute;
+
+font-size:32px;
+
+pointer-events:none;
+
+z-index:20;
+
+animation-name:volar;
+
+animation-timing-function:linear;
+
+animation-iteration-count:infinite;
+
+filter:drop-shadow(0px 0px 8px white);
+
+}
+
+
+@keyframes volar{
+
+0%{
+
+transform:
+translate(-10vw,110vh)
+rotate(0deg);
+
+}
+
+100%{
+
+transform:
+translate(110vw,-20vh)
+rotate(360deg);
+
+}
+
+}
+
+
+
+
+/* PÉTALOS */
+
+
+.petalo{
+
+position:absolute;
+
+font-size:18px;
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>Galería</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000;
+    touch-action:manipulation;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+#contenedor{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+}
+
+
+/* IMÁGENES */
+
+img{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:contain;
+
+    background:#000;
+
+    opacity:0;
+
+    transform:scale(1);
+
+    transition:
+        opacity 1.5s ease,
+        transform 10s linear;
+
+}
+
+
+img.activa{
+
+    opacity:1;
+
+    animation:zoom 10s linear forwards;
+
+}
+
+
+@keyframes zoom{
+
+from{
+
+transform:scale(1);
+
+}
+
+to{
+
+transform:scale(1.12);
+
+}
+
+}
+
+
+
+/* MARIPOSAS */
+
+.mariposa{
+
+position:absolute;
+
+font-size:32px;
+
+pointer-events:none;
+
+z-index:20;
+
+animation-name:volar;
+
+animation-timing-function:linear;
+
+animation-iteration-count:infinite;
+
+filter:drop-shadow(0px 0px 8px white);
+
+}
+
+
+@keyframes volar{
+
+0%{
+
+transform:
+translate(-10vw,110vh)
+rotate(0deg);
+
+}
+
+100%{
+
+transform:
+translate(110vw,-20vh)
+rotate(360deg);
+
+}
+
+}
+
+
+
+
+/* PÉTALOS */
+
+
+.petalo{
+
+position:absolute;
+
+font-size:18px;
+
+pointer-events:none;
+
+animation:caer linear infinite;
+
+z-index:15;
+
+opacity:.8;
+
+}
+
+
+
+@keyframes caer{
+
+0%{
+
+transform:
+translateY(-10vh)
+translateX(0px)
+rotate(0deg);
+
+}
+
+100%{
+
+transform:
+translateY(120vh)
+translateX(120px)
+rotate(720deg);
+
+}
+
+}
+
+
+
+
+
+/* BRILLOS */
+
+
+.brillo{
+
+position:absolute;
+
+width:4px;
+
+height:4px;
+
+border-radius:50%;
+
+background:white;
+
+box-shadow:0 0 12px white;
+
+animation:brillar 2s infinite;
+
+z-index:10;
+
+}
+
+
+@keyframes brillar{
+
+0%,100%{
+
+opacity:.2;
+
+transform:scale(1);
+
+}
+
+50%{
+
+opacity:1;
+
+transform:scale(2.5);
+
+}
+
+}
+
+
+
+
+
+/* MENSAJE */
+
+
+#mensaje{
+
+position:absolute;
+
+bottom:45px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+padding:14px 24px;
+
+background:rgba(0,0,0,.35);
+
+border-radius:30px;
+
+color:white;
+
+font-size:22px;
+
+z-index:100;
+
+backdrop-filter:blur(10px);
+
+animation:parpadear 1.5s infinite;
+
+}
+
+
+@keyframes parpadear{
+
+50%{
+
+opacity:.3;
+
+}
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div id="contenedor">
+
+<img src="1.PNG" class="activa">
+<img src="2.PNG">
+<img src="3.PNG">
+<img src="4.PNG">
+<img src="5.PNG">
+<img src="6.PNG">
+<img src="7.PNG">
+<img src="8.PNG">
+<img src="9.PNG">
+<img src="10.PNG">
+
+</div>
+
+
+
+<div id="mensaje">
+
+❤️ Toca la pantalla ❤️
+
+</div>
+
+
+
+<audio id="musica" loop>
+
+<source src="VALS.mp3" type="audio/mpeg">
+
+</audio>
+
+
+
+<script>
+
+
+const imagenes=document.querySelectorAll("img");
+
+const musica=document.getElementById("musica");
+
+const mensaje=document.getElementById("mensaje");
+
+
+let indice=0;
+
+let inicio=false;
+
+let audioIniciado=false;
+
+
+
+
+function iniciarAudio(){
+
+if(!audioIniciado){
+
+audioIniciado=true;
+
+musica.play().catch(()=>{});
+
+}
+
+}
+
+
+
+
+document.addEventListener("click",iniciarAudio);
+
+document.addEventListener("touchstart",iniciarAudio);
+
+
+
+
+
+
+function siguienteImagen(){
+
+
+iniciarAudio();
+
+
+
+if(!inicio){
+
+
+inicio=true;
+
+
+mensaje.style.display="none";
+
+
+}
+
+
+
+imagenes[indice].classList.remove("activa");
+
+
+indice++;
+
+
+if(indice>=imagenes.length){
+
+indice=0;
+
+}
+
+
+imagenes[indice].classList.add("activa");
+
+
+}
+
+
+
+
+document.addEventListener("click",siguienteImagen);
+
+document.addEventListener("touchstart",siguienteImagen);
+
+
+
+
+
+
+
+/* MARIPOSAS */
+
+
+for(let i=0;i<15;i++){
+
+
+let b=document.createElement("div");
+
+
+b.className="mariposa";
+
+
+b.innerHTML="🦋";
+
+
+b.style.left=Math.random()*100+"vw";
+
+
+b.style.top=Math.random()*100+"vh";
+
+
+b.style.fontSize=(20+Math.random()*28)+"px";
+
+
+b.style.animationDuration=(12+Math.random()*12)+"s";
+
+
+b.style.animationDelay=(-Math.random()*20)+"s";
+
+
+document.body.appendChild(b);
+
+
+}
+
+
+
+
+
+
+
+/* PÉTALOS */
+
+
+for(let i=0;i<35;i++){
+
+
+let p=document.createElement("div");
+
+
+p.className="petalo";
+
+
+p.innerHTML="🌸";
+
+
+p.style.left=Math.random()*100+"vw";
+
+
+p.style.animationDuration=(8+Math.random()*8)+"s";
+
+
+p.style.animationDelay=(-Math.random()*15)+"s";
+
+
+p.style.fontSize=(12+Math.random()*18)+"px";
+
+
+document.body.appendChild(p);
+
+
+}
+
+
+
+
+
+
+
+/* DESTELLOS */
+
+
+for(let i=0;i<120;i++){
+
+
+let s=document.createElement("div");
+
+
+s.className="brillo";
+
+
+s.style.left=Math.random()*100+"vw";
+
+
+s.style.top=Math.random()*100+"vh";
+
+
+s.style.animationDelay=Math.random()*2+"s";
+
+
+document.body.appendChild(s);
+
+
+}
+
+
+</script>
+
+
+</body>
+</html>
